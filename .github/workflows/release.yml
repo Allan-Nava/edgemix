@@ -106,7 +106,7 @@ jobs:
       # attestation says who built them and from which commit, which is the part
       # a checksum cannot carry — and it needs no key to manage, so there is no
       # excuse for skipping it.
-      - uses: actions/attest-build-provenance@v1
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-path: "dist/edgemix_*"
 
@@ -215,7 +215,7 @@ jobs:
             org.opencontainers.image.description=Read a production access log: what the traffic was made of, when it peaked, and where it waited
             org.opencontainers.image.licenses=PolyForm-Noncommercial-1.0.0
 
-      - uses: actions/attest-build-provenance@v1
+      - uses: actions/attest-build-provenance@v4
         if: startsWith(github.ref, 'refs/tags/')
         with:
           subject-name: ghcr.io/allan-nava/edgemix
